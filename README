@@ -1,0 +1,45 @@
+##　グラフの実行手順
+- それぞれのプログラムで実行時間を計測
+- /certification/calc-ave.cppにおいて、実行時間の平均を計測し、その後、すべてのグラフの実行時間を”overall_average_results.txt”の一枚のにまとめる
+
+## C++の実行コマンド
+g++ -std=c++11 ex10.cpp -o ex10
+
+
+# mpi を用いたときのコンパイルファイルの実行方法
+mpirun -np 4 ./mpi_hello_world 
+
+
+g++ -std=c++11 -I /opt/homebrew/opt/openmpi/include -L /opt/homebrew/opt/openmpi/lib mpi.cpp -o mpi -lmpi
+
+mpirun -np 4 ./mpi
+
+
+# jwt.cppの実行方法
+<!-- 例えば、4つのプロセスを単一のサーバー上で実行する場合、以下のコマンドを使用 -->
+sig配下において
+mpic++ -std=c++11 -I../json/single_include -I../jwt-cpp/include -I/opt/homebrew/opt/openssl@3/include -L/opt/homebrew/opt/openssl@3/lib -o my_mpi_program jwt.cpp -lssl -lcrypto
+maiko@maikomacbook-air school_lab-b % cd jwt-cpp
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
+これでインストールが可能
+
+
+
+
+sigの実行方法
+
+
+
+### 分散環境での実行について
+
+これで転送ができた
+maiko@maikomacbook-air ~ % scp -i /Users/maiko/desktop/server-test.pem -r /Users/maiko/downloads/DistributedRandomWalkSystem-main ec2-user@ec2-3-112-51-163.ap-northeast-1.compute.amazonaws.com:./
+
+
+#knightkingに関して
+Knight KingはPC環境では動作しないため、研究室サーバに接続して行う必要あり
+同じくルーベンほうを用いて、実行時間を確認したい
